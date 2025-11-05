@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Visor SBS + WebXR (Cardboard)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.161/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <div id="rotateHint"><div><p>Gira tu teléfono a <strong>horizontal</strong> para VR.</p></div></div>
+
+  <div id="app">
+    <!-- Panel -->
+    <div id="ui" class="panel">
+      <button id="btnCloseUI" class="icon-btn" aria-label="Cerrar controles">✕</button>
+
+      <header class="panelHeader">
+        <h1 class="panelTitle">Visor Estereoscópico • WebXR</h1>
+        <p class="panelSubtitle">Carga una imagen (SBS o L/R), ajusta y entra a VR.</p>
+      </header>
+
+      <div class="row">
+        <div class="col">
+          <label class="title">Fuente de imagen</label>
+          <div class="group">
+            <button id="btnSBS" class="btn btn-small">Usar 1 imagen SBS</button>
+            <button id="btnTwo" class="btn btn-small btn-ghost">Usar 2 imágenes (L/R)</button>
+          </div>
+
+          <div id="sbsInputs" class="group">
+            <div class="fileRow">
+              <input id="fileSBS" type="file" accept="image/*">
+              <button id="btnDemoSBS" class="btn btn-small btn-ghost">Demo SBS</button>
+            </div>
+            <small>Una sola imagen con las dos mitades (izq/der).</small>
+          </div>
+
+          <div id="twoInputs" class="group" hidden>
+            <div class="fileRow">
+              <label class="mini">Ojo Izq</label>
+              <input id="fileL" type="file" accept="image/*">
+            </div>
+            <div class="fileRow">
+              <label class="mini">Ojo Der</label>
+              <input id="fileR" type="file" accept="image/*">
+            </div>
+            <div class="fileRow">
+              <button id="btnDemoTwo" class="btn btn-small btn-ghost">Demo L/R</button>
+            </div>
+            <small>Dos imágenes independientes (una por ojo).</small>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row grid2">
+        <div class="col">
+          <label>Zoom (<span id="zoomVal">1.50</span>x)</label>
+          <input id="zoom" type="range" min="0.5" max="3" step="0.01" value="1.50">
+        </div>
+        <div class="col">
+          <label>Separación (IPD sim.) <span id="gapVal">8</span> px</label>
+          <input id="gap" type="range" min="0" max="80" step="1" value="8">
+        </div>
+      </div>
+
+      <div class="row grid2">
+        <div class="col">
+          <label>Offset X <span id="offXVal">0</span> px</label>
+          <input id="offX" type="range" min="-200" max="200" step="1" value="0">
+        </div>
+        <div class="col">
+          <label>Offset Y <span id="offYVal">0</span> px</label>
+          <input id="offY" type="range" min="-200" max="200" step="1" value="0">
+        </div>
+      </div>
+
+      <div class="row grid2">
+        <div class="col">
+          <label>Rotación</label>
+          <select id="rotation">
+            <option value="0" selected>0°</option>
+            <option value="90">90°</option>
+            <option value="180">180°</option>
+            <option value="270">270°</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Volteo</label>
+          <div class="group">
+            <label class="chk"><input id="flipH" type="checkbox"> Horizontal</label>
+            <label class="chk"><input id="flipV" type="checkbox"> Vertical</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="row grid2">
+        <div class="col">
+          <label>Ojos</label>
+          <div class="group">
+            <label class="chk"><input id="swapEyes" type="checkbox"> Intercambiar L/R</label>
+          </div>
+        </div>
+        <div class="col">
+          <label>UI</label>
+          <div class="group">
+            <button id="btnFullscreen" class="btn btn-small">Pantalla completa</button>
+            <button id="btnHideUI" class="btn btn-small btn-ghost">Ocultar controles</button>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+      <div class="group">
+        <button id="btnEnterVR" class="btn">Entrar en VR (WebXR)</button>
+        <button id="btnExitVR" class="btn btn-ghost" hidden>Salir de VR</button>
+        <small>Requiere HTTPS y Chrome Android.</small>
+      </div>
+
+      <footer class="panelFooter">
+        <div class="copyright">
+          © <span id="yearNow"></span> Tecnm - ITP / Jocelyn Ramírez Pérez.
+          
+        </div>
+      </footer>
+    </div>
+
+    <button id="btnShowUI" class="floating" hidden>Mostrar Controles</button>
+
+    <!-- Visor 2D -->
+    <div id="viewer">
+      <div id="left" class="eye"></div>
+      <div id="right" class="eye"></div>
+    </div>
+
+    <!-- Canvas WebXR -->
+    <canvas id="xrCanvas"></canvas>
+
+    <!-- HUD móvil dentro del visor (DOM Overlay) -->
+    <div id="xrHud" class="xrHud" hidden>
+      <button id="xrExitMobile" class="xrExit">Salir de VR</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

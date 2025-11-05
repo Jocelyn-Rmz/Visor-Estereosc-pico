@@ -1,0 +1,91 @@
+:root{
+  --bg:#000; --fg:#fff;
+  --glass: rgba(15,15,22,.68);
+  --stroke: rgba(255,255,255,.15);
+  --radius: 12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-user-select:none; user-select:none;
+}
+#app{height:100dvh;width:100vw;overflow:hidden;position:relative}
+
+/* Aviso portrait */
+#rotateHint{position:fixed;inset:0;display:none;background:rgba(0,0,0,.8);
+  z-index:1000;align-items:center;justify-content:center;text-align:center;padding:24px}
+#rotateHint p{margin:0;font-size:18px}
+@media (orientation: portrait){ #rotateHint{display:flex} }
+
+/* Panel */
+.panel{
+  position:fixed;left:max(10px, env(safe-area-inset-left));
+  top:max(10px, env(safe-area-inset-top));z-index:30;
+  background:var(--glass);border:1px solid var(--stroke);
+  border-radius:var(--radius);padding:12px 12px 14px 12px;
+  max-width:min(96vw,520px);max-height:84dvh;overflow:auto;backdrop-filter:blur(6px)
+}
+.icon-btn{position:sticky;top:0;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:999px;border:1px solid var(--stroke);
+  background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.row{margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col{min-width:0}
+label{display:block;font-weight:600;margin-bottom:4px}
+.title{font-size:14px}
+.mini{font-size:12px;color:#cfd8e6}
+.group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fileRow{display:flex;gap:8px;align-items:center}
+input[type="file"]{max-width:260px}
+.btn{border:1px solid var(--stroke);background:#111;color:#fff;padding:8px 10px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:#2a2a2a}
+.btn-ghost{background:transparent}
+.btn-small{padding:6px 8px;font-size:13px}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px}
+hr{border:0;border-top:1px solid var(--stroke);margin:10px 0}
+
+/* Header & Footer */
+.panelHeader { margin-bottom: 10px; border-bottom: 1px solid var(--stroke); padding-bottom: 8px; }
+.panelTitle { margin:0; font-size:16px; font-weight:700; }
+.panelSubtitle { margin:4px 0 0; font-size:12px; color:#cfd8e6; }
+.panelFooter { margin-top:12px; border-top:1px solid var(--stroke); padding-top:8px; }
+.panelFooter .copyright { font-size:11px; line-height:1.35; color:#cfd8e6; }
+
+/* Botón flotante */
+.floating{
+  position:fixed;z-index:35;right:max(12px, env(safe-area-inset-right));
+  bottom:max(12px, env(safe-area-inset-bottom));background:var(--glass);
+  border:1px solid var(--stroke);color:#fff;padding:12px 16px;border-radius:999px;cursor:pointer;font-size:16px
+}
+
+/* Visor 2D */
+#viewer{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center}
+.eye{position:relative;width:100%;height:100%;background-repeat:no-repeat;background-position:center;background-size:cover;transform-origin:center;overflow:hidden}
+.eye.sbs{background-size:200% auto}
+.eye.sbs.left{background-position:left center}
+.eye.sbs.right{background-position:right center}
+
+/* Canvas WebXR */
+#xrCanvas{position:fixed;inset:0;width:100vw;height:100vh;display:none}
+
+/* HUD DOM Overlay (móvil) */
+.xrHud{ position:fixed; inset:0; z-index:1000; pointer-events:none; }
+.xrExit{
+  position:absolute; left:50%; bottom:max(20px, env(safe-area-inset-bottom));
+  transform:translateX(-50%); pointer-events:auto; padding:14px 18px;
+  border-radius:999px; border:1px solid var(--stroke);
+  background:rgba(0,0,0,.75); color:#fff; font-size:16px; font-weight:600;
+  backdrop-filter:blur(6px);
+}
+.xrExit:active{ transform:translateX(-50%) scale(0.98); }
+
+/* Móvil */
+@media (max-width:560px){
+  .grid2{grid-template-columns:1fr}
+  input[type="file"]{max-width:100%}
+}
+
+/* Ocultar botón nativo VRButton */
+button.webxr-button, .vr-button { display:none !important; }
